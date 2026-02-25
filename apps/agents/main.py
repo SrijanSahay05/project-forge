@@ -15,6 +15,13 @@ app = FastAPI(
     redoc_url="/redoc",
 )
 
+# Setup Structured Logging
+import logging
+from utils.struct_logger import setup_logging
+setup_logging()
+logger = logging.getLogger(__name__)
+logger.info("Agents Service starting with structured JSON logging.")
+
 # CORS
 app.add_middleware(
     CORSMiddleware,
